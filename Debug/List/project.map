@@ -1,0 +1,669 @@
+###############################################################################
+#
+# IAR ELF Linker V8.40.1.212/W32 for ARM                  11/Mar/2022  15:40:48
+# Copyright 2007-2019 IAR Systems AB.
+#
+#    Output file  =  C:\Users\86173\Desktop\project\Debug\Exe\project.out
+#    Map file     =  C:\Users\86173\Desktop\project\Debug\List\project.map
+#    Command line =
+#        -f C:\Users\86173\AppData\Local\Temp\EWE8C9.tmp
+#        (C:\Users\86173\Desktop\project\Debug\Obj\cw32f030_adc.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\cw32f030_atim.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\cw32f030_awt.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\cw32f030_btim.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\cw32f030_crc.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\cw32f030_debug.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\cw32f030_digitalsign.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\cw32f030_dma.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\cw32f030_flash.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\cw32f030_gpio.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\cw32f030_gtim.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\cw32f030_i2c.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\cw32f030_iwdt.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\cw32f030_lvd.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\cw32f030_pwr.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\cw32f030_ram.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\cw32f030_rcc.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\cw32f030_rtc.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\cw32f030_spi.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\cw32f030_systick.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\cw32f030_uart.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\cw32f030_vc.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\cw32f030_wwdt.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\font.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\global.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\interrupts_cw32f030.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\main.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\MOTORCONTROL.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\OLED_I2C.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\startup_cw32f030.o
+#        C:\Users\86173\Desktop\project\Debug\Obj\system_cw32f030.o
+#        --no_out_extension -o
+#        C:\Users\86173\Desktop\project\Debug\Exe\project.out --redirect
+#        _Printf=_PrintfFullNoMb --redirect _Scanf=_ScanfFullNoMb --map
+#        C:\Users\86173\Desktop\project\Debug\List\project.map --config
+#        "D:\Program Files (x86)\IAR Systems\Embedded Workbench
+#        8.3\arm\CONFIG\generic_cortex.icf" --semihosting --entry
+#        __iar_program_start --vfe --text_out locale)
+#
+###############################################################################
+
+*******************************************************************************
+*** RUNTIME MODEL ATTRIBUTES
+***
+
+CppFlavor       = *
+__Heap_Handler  = Basic
+__SystemLibrary = DLib
+__dlib_version  = 6
+
+
+*******************************************************************************
+*** HEAP SELECTION
+***
+
+The basic heap was selected because no calls to memory allocation
+functions were found in the application outside of system library
+functions, and there are calls to deallocation functions in the
+application.
+
+
+*******************************************************************************
+*** PLACEMENT SUMMARY
+***
+
+"A0":  place at address 0x0 { ro section .intvec };
+"P1":  place in [from 0x0 to 0x7'ffff] { ro };
+define block CSTACK with size = 1K, alignment = 8 { };
+define block PROC_STACK with size = 0, alignment = 8 { };
+define block HEAP with size = 2K, alignment = 8 { };
+"P2":  place in [from 0x2000'0000 to 0x2000'ffff] {
+          rw, block CSTACK, block PROC_STACK, block HEAP };
+initialize by copy { rw };
+
+  Section            Kind         Address    Size  Object
+  -------            ----         -------    ----  ------
+"A0":                                        0xc0
+  .intvec            ro code          0x0    0xc0  startup_cw32f030.o [1]
+                                   - 0xc0    0xc0
+
+"P1":                                      0x48c4
+  .text              ro code         0xc0  0x1064  xprintffull_nomb.o [2]
+  .text              ro code       0x1124    0x12  strchr.o [4]
+  .text              ro code       0x1136    0x7e  lz77_init_single.o [4]
+  .text              ro code       0x11b4    0x48  xfail_s.o [2]
+  .text              ro code       0x11fc     0xe  strlen.o [4]
+  .text              ro code       0x120a     0xa  xsprout.o [2]
+  .text              ro code       0x1214    0x16  memchr.o [4]
+  .rodata            const         0x122a     0x2  xlocale_c.o [2]
+  .text              ro code       0x122c    0x4e  ABImemcpy.o [4]
+  .text              ro code       0x127a    0x32  DblCmpLe.o [3]
+  .text              ro code       0x12ac    0x32  DblCmpGe.o [3]
+  .text              ro code       0x12de     0x2  startup_cw32f030.o [1]
+  .text              ro code       0x12e0    0x52  DblToI32.o [3]
+  .text              ro code       0x1332     0x2  startup_cw32f030.o [1]
+  .text              ro code       0x1334    0x34  IxxToDbl.o [3]
+  .text              ro code       0x1368   0x1a8  DblAddSub.o [3]
+  .text              ro code       0x1510    0xe0  I32DivModFast.o [4]
+  .text              ro code       0x15f0    0xc2  DblDiv.o [3]
+  .text              ro code       0x16b2   0x184  DblMul.o [3]
+  .text              ro code       0x1836     0x2  startup_cw32f030.o [1]
+  .text              ro code       0x1838     0xc  xlocale_c.o [2]
+  .text              ro code       0x1844    0x6a  I64DivMod.o [4]
+  .text              ro code       0x18ae     0xa  abort.o [2]
+  .text              ro code       0x18b8     0x2  IntDivZer.o [4]
+  .rodata            const         0x18ba     0x1  xlocale_c.o [2]
+  .text              ro code       0x18bc     0x2  I64DivZer.o [4]
+  .text              ro code       0x18c0    0x14  exit.o [5]
+  .text              ro code       0x18d4    0x7c  iarttio.o [5]
+  .text              ro code       0x1950     0x8  XShttio.o [2]
+  .text              ro code       0x1958   0x95c  OLED_I2C.o [1]
+  .text              ro code       0x22b4   0x114  cw32f030_gpio.o [1]
+  .text              ro code       0x23c8   0x160  cw32f030_i2c.o [1]
+  .text              ro code       0x2528    0x4c  font.o [1]
+  .text              ro code       0x2574    0xac  system_cw32f030.o [1]
+  .text              ro code       0x2620    0x28  printf.o [2]
+  .text              ro code       0x2648   0x708  main.o [1]
+  .text              ro code       0x2d50    0x40  sprintf.o [2]
+  .text              ro code       0x2d90    0x20  IxxToFlt.o [3]
+  .text              ro code       0x2db0    0xaa  FltDiv.o [3]
+  .text              ro code       0x2e5a    0xb0  FltMul.o [3]
+  .text              ro code       0x2f0c    0x26  FltToU32.o [3]
+  .text              ro code       0x2f34   0x1f4  MOTORCONTROL.o [1]
+  .text              ro code       0x3128    0xe6  cw32f030_gtim.o [1]
+  .text              ro code       0x3210   0x258  cw32f030_rcc.o [1]
+  .text              ro code       0x3468    0xc0  cw32f030_adc.o [1]
+  .text              ro code       0x3528    0xb4  cw32f030_dma.o [1]
+  .text              ro code       0x35dc    0x20  cw32f030_flash.o [1]
+  .text              ro code       0x35fc   0x2a0  cw32f030_atim.o [1]
+  .text              ro code       0x389c    0x7c  cw32f030_btim.o [1]
+  .rodata            const         0x3918   0x5f0  font.o [1]
+  .text              ro code       0x3f08   0x140  heap0.o [2]
+  .text              ro code       0x4048    0x2c  xgetmemchunk.o [2]
+  .text              ro code       0x4074    0xe0  xfspos.o [2]
+  .text              ro code       0x4154    0xb4  fflush.o [2]
+  .text              ro code       0x4208     0xc  xfgpos.o [2]
+  .text              ro code       0x4214    0x4a  lseek.o [5]
+  .text              ro code       0x425e    0x10  write.o [5]
+  .text              ro code       0x4270    0xc4  XShHandles.o [2]
+  .text              ro code       0x4334    0x1e  dwrite.o [5]
+  .text              ro code       0x4352    0x20  iarwstd.o [5]
+  .text              ro code       0x4372    0x22  iarwrite.o [5]
+  .text              ro code       0x4394    0xc0  xfwprep.o [2]
+  .text              ro code       0x4454    0x24  fseek.o [2]
+  .text              ro code       0x4478    0xa8  xfofind.o [2]
+  .text              ro code       0x4520     0x8  heaptramp0.o [2]
+  .text              ro code       0x4528    0x80  fclose.o [2]
+  .text              ro code       0x45a8    0x18  close.o [5]
+  .text              ro code       0x45c0    0x14  remove.o [5]
+  .rodata            const         0x45d4    0x6a  xprintffull_nomb.o [2]
+  .text              ro code       0x463e    0x54  fputc.o [2]
+  .text              ro code       0x4692    0x50  interrupts_cw32f030.o [1]
+  .rodata            const         0x46e4    0x40  cw32f030_rcc.o [1]
+  .text              ro code       0x4724    0x3c  zero_init3.o [4]
+  .text              ro code       0x4760    0x38  xcloseall.o [2]
+  .text              ro code       0x4798    0x28  startup_cw32f030.o [1]
+  .text              ro code       0x47c0    0x28  data_init.o [4]
+  .iar.init_table    const         0x47e8    0x20  - Linker created -
+  .text              ro code       0x4808    0x1e  cmain.o [4]
+  .text              ro code       0x4826     0x4  low_level_init.o [2]
+  .text              ro code       0x482a     0x8  exit.o [2]
+  .text              ro code       0x4834     0xe  cexit.o [4]
+  .text              ro code       0x4844    0x18  cw32f030_systick.o [1]
+  .text              ro code       0x485c    0x16  xprout.o [2]
+  .text              ro code       0x4874    0x10  putchar.o [2]
+  .rodata            const         0x4884    0x14  cw32f030_rcc.o [1]
+  .rodata            const         0x4898    0x14  font.o [1]
+  .rodata            const         0x48ac    0x14  main.o [1]
+  .rodata            const         0x48c0    0x14  main.o [1]
+  .rodata            const         0x48d4    0x10  cw32f030_rcc.o [1]
+  .rodata            const         0x48e4    0x10  main.o [1]
+  .text              ro code       0x48f4     0xc  cstartup_M.o [4]
+  .rodata            const         0x4900     0x8  MOTORCONTROL.o [1]
+  .text              ro code       0x4908     0x0  cstart_closeall.o [4]
+  .rodata            const         0x4908     0x0  zero_init3.o [4]
+  .rodata            const         0x4908     0x0  lz77_init_single.o [4]
+  Initializer bytes  const         0x4908    0x7c  <for P2-1>
+                                 - 0x4984  0x48c4
+
+"P2", part 1 of 3:                          0x151
+  P2-1                        0x2000'0000   0x151  <Init block>
+    .data            inited   0x2000'0000    0x10  font.o [1]
+    .data            inited   0x2000'0010     0x4  OLED_I2C.o [1]
+    .data            inited   0x2000'0014     0x4  system_cw32f030.o [1]
+    .data            inited   0x2000'0018    0x38  xlocale_c.o [2]
+    .data            inited   0x2000'0050    0x48  xfiles.o [2]
+    .data            inited   0x2000'0098    0x48  xfiles.o [2]
+    .data            inited   0x2000'00e0    0x48  xfiles.o [2]
+    .data            inited   0x2000'0128    0x20  xfiles.o [2]
+    .data            inited   0x2000'0148     0x8  XShttio.o [2]
+    .data            inited   0x2000'0150     0x1  cw32f030_systick.o [1]
+                            - 0x2000'0151   0x151
+
+"P2", part 2 of 3:                          0x5fc
+  .bss               zero     0x2000'0154   0x400  OLED_I2C.o [1]
+  .bss               zero     0x2000'0554    0x80  XShHandles.o [2]
+  .bss               zero     0x2000'05d4    0x64  main.o [1]
+  .bss               zero     0x2000'0638    0x50  xfiles.o [2]
+  .bss               zero     0x2000'0688    0x50  xfiles.o [2]
+  .bss               zero     0x2000'06d8    0x34  main.o [1]
+  .bss               zero     0x2000'070c     0x8  heap0.o [2]
+  .bss               zero     0x2000'0714     0x4  cw32f030_systick.o [1]
+  .bss               zero     0x2000'0718     0x4  main.o [1]
+  .bss               zero     0x2000'071c     0x4  main.o [1]
+  .bss               zero     0x2000'0720     0x4  main.o [1]
+  .bss               zero     0x2000'0724     0x4  main.o [1]
+  .bss               zero     0x2000'0728     0x4  main.o [1]
+  .bss               zero     0x2000'072c     0x4  MOTORCONTROL.o [1]
+  .bss               zero     0x2000'0730     0x4  MOTORCONTROL.o [1]
+  .bss               zero     0x2000'0734     0x4  MOTORCONTROL.o [1]
+  .bss               zero     0x2000'0738     0x4  MOTORCONTROL.o [1]
+  .bss               zero     0x2000'073c     0x4  xfail_s.o [2]
+  .bss               zero     0x2000'0740     0x4  xgetmemchunk.o [2]
+  .bss               zero     0x2000'0744     0x2  main.o [1]
+  .bss               zero     0x2000'0746     0x2  OLED_I2C.o [1]
+  .bss               zero     0x2000'0748     0x2  OLED_I2C.o [1]
+  .bss               zero     0x2000'074a     0x1  main.o [1]
+  .bss               zero     0x2000'074b     0x1  MOTORCONTROL.o [1]
+  .bss               zero     0x2000'074c     0x1  OLED_I2C.o [1]
+  .bss               zero     0x2000'074d     0x1  OLED_I2C.o [1]
+                            - 0x2000'074e   0x5fa
+
+"P2", part 3 of 3:                          0xc00
+  CSTACK                      0x2000'0750   0x400  <Block>
+    CSTACK           uninit   0x2000'0750   0x400  <Block tail>
+  HEAP                        0x2000'0b50   0x800  <Block>
+    HEAP             uninit   0x2000'0b50   0x800  <Block tail>
+                            - 0x2000'1350   0xc00
+
+Unused ranges:
+
+         From           To      Size
+         ----           --      ----
+       0x4984     0x7'ffff  0x7'b67c
+  0x2000'0151  0x2000'0153       0x3
+  0x2000'1350  0x2000'ffff    0xecb0
+
+
+*******************************************************************************
+*** INIT TABLE
+***
+
+          Address      Size
+          -------      ----
+Zero (__iar_zero_init3)
+    1 destination range, total size 0x5fa:
+          0x2000'0154  0x5fa
+
+Copy/lz77 (__iar_lz77_init_single3)
+    1 source range, total size 0x7c (36% of destination):
+               0x4908   0x7c
+    1 destination range, total size 0x151:
+          0x2000'0000  0x151
+
+
+
+*******************************************************************************
+*** MODULE SUMMARY
+***
+
+    Module                 ro code  ro data  rw data
+    ------                 -------  -------  -------
+command line/config:
+    ------------------------------------------------
+    Total:
+
+C:\Users\86173\Desktop\project\Debug\Obj: [1]
+    MOTORCONTROL.o             500        8       17
+    OLED_I2C.o               2'396        2    1'034
+    cw32f030_adc.o             192
+    cw32f030_atim.o            672
+    cw32f030_btim.o            124
+    cw32f030_dma.o             180
+    cw32f030_flash.o            32
+    cw32f030_gpio.o            276
+    cw32f030_gtim.o            230
+    cw32f030_i2c.o             352
+    cw32f030_rcc.o             600      100
+    cw32f030_systick.o          24        1        5
+    font.o                      76    1'545       16
+    interrupts_cw32f030.o       80
+    main.o                   1'800       56      175
+    startup_cw32f030.o         238
+    system_cw32f030.o          172        1        4
+    ------------------------------------------------
+    Total:                   7'944    1'713    1'251
+
+dl6M_tlf.a: [2]
+    XShHandles.o               196               128
+    XShttio.o                    8        3        8
+    abort.o                     10
+    exit.o                       8
+    fclose.o                   128
+    fflush.o                   180
+    fputc.o                     84
+    fseek.o                     36
+    heap0.o                    320                 8
+    heaptramp0.o                 8
+    low_level_init.o             4
+    printf.o                    40
+    putchar.o                   16
+    sprintf.o                   64
+    xcloseall.o                 56
+    xfail_s.o                   72                 4
+    xfgpos.o                    12
+    xfiles.o                             91      408
+    xfofind.o                  168
+    xfspos.o                   224
+    xfwprep.o                  192
+    xgetmemchunk.o              44                 4
+    xlocale_c.o                 12       24       56
+    xprintffull_nomb.o       4'196      106
+    xprout.o                    22
+    xsprout.o                   10
+    ------------------------------------------------
+    Total:                   6'110      224      616
+
+m6M_tl.a: [3]
+    DblAddSub.o                424
+    DblCmpGe.o                  50
+    DblCmpLe.o                  50
+    DblDiv.o                   194
+    DblMul.o                   388
+    DblToI32.o                  82
+    FltDiv.o                   170
+    FltMul.o                   176
+    FltToU32.o                  38
+    IxxToDbl.o                  52
+    IxxToFlt.o                  32
+    ------------------------------------------------
+    Total:                   1'656
+
+rt6M_tl.a: [4]
+    ABImemcpy.o                 78
+    I32DivModFast.o            224
+    I64DivMod.o                106
+    I64DivZer.o                  2
+    IntDivZer.o                  2
+    cexit.o                     14
+    cmain.o                     30
+    cstart_closeall.o
+    cstartup_M.o                12
+    data_init.o                 40
+    lz77_init_single.o         126
+    memchr.o                    22
+    strchr.o                    18
+    strlen.o                    14
+    zero_init3.o                60
+    ------------------------------------------------
+    Total:                     748
+
+shb_l.a: [5]
+    close.o                     24
+    dwrite.o                    30
+    exit.o                      20
+    iarttio.o                  124
+    iarwrite.o                  34
+    iarwstd.o                   32
+    lseek.o                     74
+    remove.o                    20
+    write.o                     16
+    ------------------------------------------------
+    Total:                     374
+
+    Gaps                        17        2
+    Linker created                       32    3'072
+----------------------------------------------------
+    Grand Total:            16'849    1'971    4'939
+
+
+*******************************************************************************
+*** ENTRY LIST
+***
+
+Entry                       Address   Size  Type      Object
+-----                       -------   ----  ----      ------
+.iar.init_table$$Base        0x47e8          --   Gb  - Linker created -
+.iar.init_table$$Limit       0x4808          --   Gb  - Linker created -
+?main                        0x4809         Code  Gb  cmain.o [4]
+ADC_Configuration            0x298d   0xac  Code  Gb  main.o [1]
+ADC_Enable                   0x34f3   0x18  Code  Gb  cw32f030_adc.o [1]
+ADC_GetITStatus              0x3469   0x18  Code  Gb  cw32f030_adc.o [1]
+ADC_IRQHandler               0x46c7    0x2  Code  Gb  interrupts_cw32f030.o [1]
+ADC_Init                     0x3481   0x52  Code  Gb  cw32f030_adc.o [1]
+ADC_Result_Array        0x2000'0744    0x2  Data  Gb  main.o [1]
+ADC_SoftwareStartConvCmd
+                             0x34d3   0x20  Code  Gb  cw32f030_adc.o [1]
+ASCII8x16_Table              0x3918  0x5f0  Data  Lc  font.o [1]
+ATIIM_init                   0x2b3d  0x116  Code  Gb  main.o [1]
+ATIM_ClearITPendingBit       0x3689    0x8  Code  Gb  cw32f030_atim.o [1]
+ATIM_Cmd                     0x365d   0x16  Code  Gb  cw32f030_atim.o [1]
+ATIM_CtrlPWMOutputs          0x3841   0x18  Code  Gb  cw32f030_atim.o [1]
+ATIM_GetITStatus             0x3673   0x16  Code  Gb  cw32f030_atim.o [1]
+ATIM_IRQHandler              0x2c59   0x18  Code  Gb  main.o [1]
+ATIM_Init                    0x35fd   0x60  Code  Gb  cw32f030_atim.o [1]
+ATIM_OC1AInit                0x3691   0x68  Code  Gb  cw32f030_atim.o [1]
+ATIM_OC2AInit                0x370d   0x6a  Code  Gb  cw32f030_atim.o [1]
+ATIM_OC3AInit                0x378d   0x6a  Code  Gb  cw32f030_atim.o [1]
+ATIM_PWMOutputConfig         0x3801   0x40  Code  Gb  cw32f030_atim.o [1]
+ATIM_SetCompare1A            0x3865    0x8  Code  Gb  cw32f030_atim.o [1]
+ATIM_SetCompare2A            0x386d    0x8  Code  Gb  cw32f030_atim.o [1]
+ATIM_SetCompare3A            0x3875    0x8  Code  Gb  cw32f030_atim.o [1]
+AWT_IRQHandler               0x46df    0x2  Code  Gb  interrupts_cw32f030.o [1]
+Aldata                  0x2000'070c    0x8  Data  Lc  heap0.o [2]
+BTIM1_IRQHandler             0x2cc9   0x44  Code  Gb  main.o [1]
+BTIM1_IRQHandler::count2
+                        0x2000'0728    0x4  Data  Lc  main.o [1]
+BTIM2_IRQHandler             0x46d1    0x2  Code  Gb  interrupts_cw32f030.o [1]
+BTIM3_IRQHandler             0x46d3    0x2  Code  Gb  interrupts_cw32f030.o [1]
+BTIM_ClearITPendingBit       0x390f    0xa  Code  Gb  cw32f030_btim.o [1]
+BTIM_Cmd                     0x38bb   0x1c  Code  Gb  cw32f030_btim.o [1]
+BTIM_GetITStatus             0x38f9   0x16  Code  Gb  cw32f030_btim.o [1]
+BTIM_ITConfig                0x38d7   0x1c  Code  Gb  cw32f030_btim.o [1]
+BTIM_TimeBaseInit            0x389d   0x1e  Code  Gb  cw32f030_btim.o [1]
+BTIM_init                    0x2c71   0x48  Code  Gb  main.o [1]
+CSTACK$$Base            0x2000'0750          --   Gb  - Linker created -
+CSTACK$$Limit           0x2000'0b50          --   Gb  - Linker created -
+Commutation                  0x2f35  0x136  Code  Gb  MOTORCONTROL.o [1]
+Cur_step                0x2000'0730    0x4  Data  Gb  MOTORCONTROL.o [1]
+DMACH1_IRQHandler            0x46af   0x14  Code  Gb  interrupts_cw32f030.o [1]
+DMACH23_IRQHandler           0x46c3    0x2  Code  Gb  interrupts_cw32f030.o [1]
+DMACH45_IRQHandler           0x46c5    0x2  Code  Gb  interrupts_cw32f030.o [1]
+DMA_ClearITPendingBit        0x35cb    0xa  Code  Gb  cw32f030_dma.o [1]
+DMA_Cmd                      0x3581   0x1c  Code  Gb  cw32f030_dma.o [1]
+DMA_GetITStatus              0x35b5   0x16  Code  Gb  cw32f030_dma.o [1]
+DMA_ITConfig                 0x359d   0x18  Code  Gb  cw32f030_dma.o [1]
+DMA_Init                     0x3529   0x40  Code  Gb  cw32f030_dma.o [1]
+DMA_StructInit               0x3569   0x18  Code  Gb  cw32f030_dma.o [1]
+ErrorCode               0x2000'072c    0x4  Data  Gb  MOTORCONTROL.o [1]
+FAULT_IRQHandler             0x46e1    0x2  Code  Gb  interrupts_cw32f030.o [1]
+FLASHRAM_IRQHandler          0x46a3    0x2  Code  Gb  interrupts_cw32f030.o [1]
+FLASH_SetLatency             0x35dd   0x18  Code  Gb  cw32f030_flash.o [1]
+Font8x16                0x2000'0000   0x10  Data  Gb  font.o [1]
+Fonttemp                0x2000'0010    0x4  Data  Gb  OLED_I2C.o [1]
+GPIOA_IRQHandler             0x46a7    0x2  Code  Gb  interrupts_cw32f030.o [1]
+GPIOB_IRQHandler             0x46a9    0x2  Code  Gb  interrupts_cw32f030.o [1]
+GPIOC_IRQHandler             0x46ab    0x2  Code  Gb  interrupts_cw32f030.o [1]
+GPIOF_IRQHandler             0x46ad    0x2  Code  Gb  interrupts_cw32f030.o [1]
+GPIO_Configuration           0x2a85   0x8a  Code  Gb  main.o [1]
+GPIO_Init                    0x22b5   0xfa  Code  Gb  cw32f030_gpio.o [1]
+GPIO_WritePin                0x23af   0x14  Code  Gb  cw32f030_gpio.o [1]
+GTIM2_IRQHandler             0x27e1   0x76  Code  Gb  main.o [1]
+GTIM3_IRQHandler             0x46cd    0x2  Code  Gb  interrupts_cw32f030.o [1]
+GTIM4_IRQHandler             0x46cf    0x2  Code  Gb  interrupts_cw32f030.o [1]
+GTIM_ClearITPendingBit       0x3205    0xa  Code  Gb  cw32f030_gtim.o [1]
+GTIM_Cmd                     0x31a5   0x1c  Code  Gb  cw32f030_gtim.o [1]
+GTIM_GetITStatus             0x31ed   0x18  Code  Gb  cw32f030_gtim.o [1]
+GTIM_ICInit                  0x315f   0x46  Code  Gb  cw32f030_gtim.o [1]
+GTIM_ITConfig                0x31c5   0x28  Code  Gb  cw32f030_gtim.o [1]
+GTIM_TimeBaseInit            0x3129   0x36  Code  Gb  cw32f030_gtim.o [1]
+GTIM_init                    0x2879   0xde  Code  Gb  main.o [1]
+GetConslonsCode_from_EXFlash
+                             0x2539   0x3c  Code  Gb  font.o [1]
+GetGBKCode_from_EXFlash
+                             0x2529    0xc  Code  Gb  font.o [1]
+HALL_Check                   0x3097   0x60  Code  Gb  MOTORCONTROL.o [1]
+HALL_Check::hallerrnum  0x2000'074b    0x1  Data  Lc  MOTORCONTROL.o [1]
+HALL_MOTOR_START             0x306b   0x2c  Code  Gb  MOTORCONTROL.o [1]
+HALLcount               0x2000'071c    0x4  Data  Gb  main.o [1]
+HEAP$$Base              0x2000'0b50          --   Gb  - Linker created -
+HEAP$$Limit             0x2000'1350          --   Gb  - Linker created -
+HardFault_Handler            0x4695    0x4  Code  Gb  interrupts_cw32f030.o [1]
+I2C1_DeInit                  0x24e1   0x1c  Code  Gb  cw32f030_i2c.o [1]
+I2C1_IRQHandler              0x46d5    0x2  Code  Gb  interrupts_cw32f030.o [1]
+I2C2_IRQHandler              0x46d7    0x2  Code  Gb  interrupts_cw32f030.o [1]
+I2C_AcknowledgeConfig        0x243b   0x1c  Code  Gb  cw32f030_i2c.o [1]
+I2C_BaudGeneratorEnable
+                             0x23c9   0x1c  Code  Gb  cw32f030_i2c.o [1]
+I2C_ClearIrq                 0x249b    0xa  Code  Gb  cw32f030_i2c.o [1]
+I2C_Cmd                      0x2473   0x1c  Code  Gb  cw32f030_i2c.o [1]
+I2C_FilterConfig             0x2457   0x1c  Code  Gb  cw32f030_i2c.o [1]
+I2C_GenerateSTART            0x23eb   0x34  Code  Gb  cw32f030_i2c.o [1]
+I2C_GenerateSTOP             0x241f   0x1c  Code  Gb  cw32f030_i2c.o [1]
+I2C_GetIrq                   0x248f    0xc  Code  Gb  cw32f030_i2c.o [1]
+I2C_GetState                 0x24a5    0x6  Code  Gb  cw32f030_i2c.o [1]
+I2C_MasterWriteEepromData1
+                             0x19cf   0xa4  Code  Gb  OLED_I2C.o [1]
+I2C_Master_Init              0x24ab   0x36  Code  Gb  cw32f030_i2c.o [1]
+I2C_OFFSET_H            0x2000'0748    0x2  Data  Gb  OLED_I2C.o [1]
+I2C_OFFSET_W            0x2000'0746    0x2  Data  Gb  OLED_I2C.o [1]
+I2C_OLED_Clear               0x1b27   0x58  Code  Gb  OLED_I2C.o [1]
+I2C_OLED_ClearPoint          0x1c05   0xec  Code  Gb  OLED_I2C.o [1]
+I2C_OLED_Clear_Line          0x1aff   0x28  Code  Gb  OLED_I2C.o [1]
+I2C_OLED_DrawPoint           0x1b7f   0x68  Code  Gb  OLED_I2C.o [1]
+I2C_OLED_GRAM           0x2000'0154  0x400  Data  Gb  OLED_I2C.o [1]
+I2C_OLED_Init                0x2215   0xa0  Code  Gb  OLED_I2C.o [1]
+I2C_OLED_Move                0x1e3f   0xa8  Code  Gb  OLED_I2C.o [1]
+I2C_OLED_ShowChar            0x1d05   0xa6  Code  Gb  OLED_I2C.o [1]
+I2C_OLED_ShowChar_CH         0x1dab   0x94  Code  Gb  OLED_I2C.o [1]
+I2C_OLED_ShowString          0x2159   0xb4  Code  Gb  OLED_I2C.o [1]
+I2C_OLED_UPdata              0x1a93   0x6c  Code  Gb  OLED_I2C.o [1]
+I2C_P_x                 0x2000'074c    0x1  Data  Gb  OLED_I2C.o [1]
+I2C_P_y                 0x2000'074d    0x1  Data  Gb  OLED_I2C.o [1]
+I2C_Send7bitAddress          0x2503   0x18  Code  Gb  cw32f030_i2c.o [1]
+I2C_SendData                 0x24fd    0x6  Code  Gb  cw32f030_i2c.o [1]
+I2C_SetBaud                  0x23e5    0x6  Code  Gb  cw32f030_i2c.o [1]
+I2C_init                     0x1959   0x76  Code  Gb  OLED_I2C.o [1]
+LVD_IRQHandler               0x469f    0x2  Code  Gb  interrupts_cw32f030.o [1]
+Motor_Start_F           0x2000'0734    0x4  Data  Gb  MOTORCONTROL.o [1]
+NMI_Handler                  0x4693    0x2  Code  Gb  interrupts_cw32f030.o [1]
+OLED_StrEscCharacter         0x1eed  0x262  Code  Gb  OLED_I2C.o [1]
+OutPwm                  0x2000'0738    0x4  Data  Gb  MOTORCONTROL.o [1]
+PWMFLA                  0x2000'074a    0x1  Data  Gb  main.o [1]
+PendSV_Handler               0x469b    0x2  Code  Gb  interrupts_cw32f030.o [1]
+RCC_AHBPeriphClk_Enable
+                             0x3409   0x1c  Code  Gb  cw32f030_rcc.o [1]
+RCC_APBPeriphClk_Enable2
+                             0x3429   0x1c  Code  Gb  cw32f030_rcc.o [1]
+RCC_Configuration            0x2a3d   0x3c  Code  Gb  main.o [1]
+RCC_HCLKPRS_Config           0x3211   0x12  Code  Gb  cw32f030_rcc.o [1]
+RCC_HSI_Enable               0x32e9   0x24  Code  Gb  cw32f030_rcc.o [1]
+RCC_IRQHandler               0x46a5    0x2  Code  Gb  interrupts_cw32f030.o [1]
+RCC_PCLKPRS_Config           0x3223   0x12  Code  Gb  cw32f030_rcc.o [1]
+RCC_PLL_Enable               0x333d   0x96  Code  Gb  cw32f030_rcc.o [1]
+RCC_SysClk_Switch            0x33d9   0x30  Code  Gb  cw32f030_rcc.o [1]
+RCC_Sysctrl_GetHClkFreq
+                             0x323b   0xae  Code  Gb  cw32f030_rcc.o [1]
+RCC_SystemCoreClockUpdate
+                             0x3235    0x6  Code  Gb  cw32f030_rcc.o [1]
+RTC_IRQHandler               0x46a1    0x2  Code  Gb  interrupts_cw32f030.o [1]
+RealS                   0x2000'0718    0x4  Data  Gb  main.o [1]
+Region$$Table$$Base          0x47e8          --   Gb  - Linker created -
+Region$$Table$$Limit         0x4808          --   Gb  - Linker created -
+SPI1_IRQHandler              0x46d9    0x2  Code  Gb  interrupts_cw32f030.o [1]
+SPI2_IRQHandler              0x46db    0x2  Code  Gb  interrupts_cw32f030.o [1]
+STEP_TAB                     0x4900    0x8  Data  Gb  MOTORCONTROL.o [1]
+SVC_Handler                  0x4699    0x2  Code  Gb  interrupts_cw32f030.o [1]
+SysTick_Handler              0x4845    0xe  Code  Gb  cw32f030_systick.o [1]
+SystemCoreClock         0x2000'0014    0x4  Data  Gb  system_cw32f030.o [1]
+SystemCoreClockUpdate        0x2575    0x8  Code  Gb  system_cw32f030.o [1]
+SystemInit                   0x257d   0x36  Code  Gb  system_cw32f030.o [1]
+UART2_IRQHandler             0x46dd    0x2  Code  Gb  interrupts_cw32f030.o [1]
+VC1_IRQHandler               0x46c9    0x2  Code  Gb  interrupts_cw32f030.o [1]
+VC2_IRQHandler               0x46cb    0x2  Code  Gb  interrupts_cw32f030.o [1]
+WDT_IRQHandler               0x469d    0x2  Code  Gb  interrupts_cw32f030.o [1]
+WriteCmd                     0x1a73   0x10  Code  Gb  OLED_I2C.o [1]
+WriteDat                     0x1a83   0x10  Code  Gb  OLED_I2C.o [1]
+_Close_all                   0x4761   0x38  Code  Gb  xcloseall.o [2]
+_Files                  0x2000'0128   0x20  Data  Gb  xfiles.o [2]
+_Fofree                      0x4479   0xa0  Code  Gb  xfofind.o [2]
+_Fspos                       0x4075   0xe0  Code  Gb  xfspos.o [2]
+_Fwprep                      0x4395   0xc0  Code  Gb  xfwprep.o [2]
+_LitobFullNoMb                0xf61  0x120  Code  Lc  xprintffull_nomb.o [2]
+_Locale_lconv           0x2000'0018   0x38  Data  Lc  xlocale_c.o [2]
+_Nnl                         0x4209    0xc  Code  Gb  xfgpos.o [2]
+_PrintfFullNoMb                0xc1  0xea0  Code  Gb  xprintffull_nomb.o [2]
+_Prout                       0x485d   0x16  Code  Gb  xprout.o [2]
+_PutcharFullNoMb             0x10cd   0x22  Code  Lc  xprintffull_nomb.o [2]
+_PutcharsFullNoMb            0x10ef   0x36  Code  Lc  xprintffull_nomb.o [2]
+_SProut                      0x120b    0xa  Code  Gb  xsprout.o [2]
+__NVIC_EnableIRQ             0x2649   0x18  Code  Lc  main.o [1]
+__aeabi_cdcmple              0x127b         Code  Gb  DblCmpLe.o [3]
+__aeabi_cdrcmple             0x12ad         Code  Gb  DblCmpGe.o [3]
+__aeabi_d2iz                 0x12e1         Code  Gb  DblToI32.o [3]
+__aeabi_d2uiz                0x1305         Code  Gb  DblToI32.o [3]
+__aeabi_ddiv                 0x15f1         Code  Gb  DblDiv.o [3]
+__aeabi_dmul                 0x16b3         Code  Gb  DblMul.o [3]
+__aeabi_dsub                 0x1423         Code  Gb  DblAddSub.o [3]
+__aeabi_f2uiz                0x2f0d         Code  Gb  FltToU32.o [3]
+__aeabi_fdiv                 0x2db1         Code  Gb  FltDiv.o [3]
+__aeabi_fmul                 0x2e5b         Code  Gb  FltMul.o [3]
+__aeabi_i2d                  0x1355         Code  Gb  IxxToDbl.o [3]
+__aeabi_idiv                 0x153d         Code  Gb  I32DivModFast.o [4]
+__aeabi_idiv0                0x18b9         Code  Gb  IntDivZer.o [4]
+__aeabi_idivmod              0x153d         Code  Gb  I32DivModFast.o [4]
+__aeabi_ldiv0                0x18bd         Code  Gb  I64DivZer.o [4]
+__aeabi_memcpy               0x1261         Code  Gb  ABImemcpy.o [4]
+__aeabi_memcpy4              0x122d         Code  Gb  ABImemcpy.o [4]
+__aeabi_memcpy8              0x122d         Code  Gb  ABImemcpy.o [4]
+__aeabi_ui2d                 0x1335         Code  Gb  IxxToDbl.o [3]
+__aeabi_ui2f                 0x2d91         Code  Gb  IxxToFlt.o [3]
+__aeabi_uidiv                0x1543         Code  Gb  I32DivModFast.o [4]
+__aeabi_uidivmod             0x1543         Code  Gb  I32DivModFast.o [4]
+__aeabi_uldivmod             0x1845         Code  Gb  I64DivMod.o [4]
+__basic_free                 0x3fb7   0x16  Code  Gb  heap0.o [2]
+__basic_free_intern          0x3fcd   0x76  Code  Lc  heap0.o [2]
+__basic_malloc               0x3f09   0x18  Code  Gb  heap0.o [2]
+__basic_malloc_intern        0x3f21   0x96  Code  Lc  heap0.o [2]
+__cexit_closeall             0x4837         Code  Gb  cexit.o [4]
+__close                      0x45a9   0x18  Code  Gb  close.o [5]
+__cmain                      0x4809         Code  Gb  cmain.o [4]
+__cstart_closeall            0x4908         Data  Gb  cstart_closeall.o [4]
+__data_GetMemChunk           0x4049   0x2c  Code  Gb  xgetmemchunk.o [2]
+__data_GetMemChunk::start
+                        0x2000'0740    0x4  Data  Lc  xgetmemchunk.o [2]
+__dwrite                     0x4335   0x1e  Code  Gb  dwrite.o [5]
+__exit                       0x18c1   0x14  Code  Gb  exit.o [5]
+__iar_Fail_s                 0x11b5   0x22  Code  Gb  xfail_s.o [2]
+__iar_Memchr                 0x1215         Code  Gb  memchr.o [4]
+__iar_Memcpy                 0x126d         Code  Gb  ABImemcpy.o [4]
+__iar_Stderr            0x2000'00e0   0x48  Data  Gb  xfiles.o [2]
+__iar_Stdin             0x2000'0050   0x48  Data  Gb  xfiles.o [2]
+__iar_Stdout            0x2000'0098   0x48  Data  Gb  xfiles.o [2]
+__iar_Strchr                 0x1125         Code  Gb  strchr.o [4]
+__iar_close_ttio             0x18d5   0x2c  Code  Gb  iarttio.o [5]
+__iar_d2uiz                  0x1309         Code  Gb  DblToI32.o [3]
+__iar_data_init3             0x47c1   0x28  Code  Gb  data_init.o [4]
+__iar_get_ttio               0x1901   0x4c  Code  Gb  iarttio.o [5]
+__iar_lookup_ttioh           0x1951    0x8  Code  Gb  XShttio.o [2]
+__iar_lz77_init_single3
+                             0x1137   0x7e  Code  Gb  lz77_init_single.o [4]
+__iar_program_start          0x48f5         Code  Gb  cstartup_M.o [4]
+__iar_sh_Discard             0x4271   0x3e  Code  Gb  XShHandles.o [2]
+__iar_sh_Move                0x42af   0x44  Code  Gb  XShHandles.o [2]
+__iar_sh_Pos                 0x42f3   0x3c  Code  Gb  XShHandles.o [2]
+__iar_sh_stdout              0x4353   0x20  Code  Gb  iarwstd.o [5]
+__iar_sh_write               0x4373   0x22  Code  Gb  iarwrite.o [5]
+__iar_ttio_handles      0x2000'0148    0x8  Data  Lc  XShttio.o [2]
+__iar_zero_init3             0x4725   0x3c  Code  Gb  zero_init3.o [4]
+__low_level_init             0x4827    0x4  Code  Gb  low_level_init.o [2]
+__lseek                      0x4215   0x4a  Code  Gb  lseek.o [5]
+__vector_table                  0x0         Data  Gb  startup_cw32f030.o [1]
+__write                      0x425f   0x10  Code  Gb  write.o [5]
+_call_main                   0x4815         Code  Gb  cmain.o [4]
+_exit                        0x4835         Code  Gb  cexit.o [4]
+_main                        0x4823         Code  Gb  cmain.o [4]
+abort                        0x18af    0xa  Code  Gb  abort.o [2]
+delay1ms                     0x25b3   0x48  Code  Gb  system_cw32f030.o [1]
+ebuf                    0x2000'0638   0x50  Data  Lc  xfiles.o [2]
+exit                         0x482b    0x8  Code  Gb  exit.o [2]
+fclose                       0x4529   0x80  Code  Gb  fclose.o [2]
+fflush                       0x41c9   0x38  Code  Gb  fflush.o [2]
+fflushOne                    0x4155   0x74  Code  Lc  fflush.o [2]
+fputc                        0x463f   0x54  Code  Gb  fputc.o [2]
+free                         0x4521    0x8  Code  Gb  heaptramp0.o [2]
+fseek                        0x4455   0x24  Code  Gb  fseek.o [2]
+hsiprs_tbl                   0x46e4   0x40  Data  Gb  cw32f030_rcc.o [1]
+localeconv                   0x1839    0x4  Code  Gb  xlocale_c.o [2]
+main                         0x2661  0x180  Code  Gb  main.o [1]
+memchr                       0x1215         Code  Gb  memchr.o [4]
+obuf                    0x2000'0688   0x50  Data  Lc  xfiles.o [2]
+printf                       0x2621   0x28  Code  Gb  printf.o [2]
+putchar                      0x4875   0x10  Code  Gb  putchar.o [2]
+remove                       0x45c1   0x14  Code  Gb  remove.o [5]
+sFileInfo               0x2000'0554   0x80  Data  Lc  XShHandles.o [2]
+scale                        0x1081   0x44  Code  Lc  xprintffull_nomb.o [2]
+sec_hand                0x2000'073c    0x4  Data  Lc  xfail_s.o [2]
+sprintf                      0x2d51   0x40  Code  Gb  sprintf.o [2]
+strchr                       0x1125         Code  Gb  strchr.o [4]
+strlen                       0x11fd         Code  Gb  strlen.o [4]
+temp_buff               0x2000'05d4   0x64  Data  Gb  main.o [1]
+temp_buff1              0x2000'06d8   0x34  Data  Gb  main.o [1]
+timecount               0x2000'0720    0x4  Data  Gb  main.o [1]
+timecount1              0x2000'0724    0x4  Data  Gb  main.o [1]
+uwTick                  0x2000'0714    0x4  Data  Gb  cw32f030_systick.o [1]
+uwTickFreq              0x2000'0150    0x1  Data  Gb  cw32f030_systick.o [1]
+
+
+[1] = C:\Users\86173\Desktop\project\Debug\Obj
+[2] = dl6M_tlf.a
+[3] = m6M_tl.a
+[4] = rt6M_tl.a
+[5] = shb_l.a
+
+  16'849 bytes of readonly  code memory
+   1'971 bytes of readonly  data memory
+   4'939 bytes of readwrite data memory
+
+Errors: none
+Warnings: none

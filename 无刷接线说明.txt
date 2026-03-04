@@ -1,0 +1,16 @@
+六路PWM: ATIM （上管调制，高电平有效，下管IO控制，低电平有效。）
+U+ PA8
+V+:PA9
+W+:PA10
+
+U-:PB13
+V-:PB14
+W-:PB15
+
+霍尔：GTIM2
+HA:PA15
+HB:PB3
+HC:PA2
+
+电位器AD：
+PB0
